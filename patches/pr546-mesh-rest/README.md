@@ -44,6 +44,47 @@ So 3 fps -> 12 fps at a comparable draw count, and - the part that matters more 
 Vice City with Jason, Lucia and pedestrians on screen, all colours and lights correct
 (`evidence/2026-11-28-mesh-rest/world-night-street-12fps.png`).
 
+## Resolution and residency: what helps and what hurts
+
+Two more runs on the same machine, both with #546 in place, to see whether the frame rate can be
+pushed past 12 and whether the session can outlive its 40-60 s.
+
+**Series X at 1080p (`--res 1080to1440`) - worse, do not bother on 16 GB.** 2-4 fps at 4649 /
+3080 / 1276 / 476 draws, private bytes 21.8 -> 24.3 GB, gone within a minute of the world
+appearing. `--res` only means anything without `--series-s`, and the Series X profile's bigger
+pools cost more memory than the smaller render target saves. Samples:
+`evidence/2026-11-28-mesh-rest/samples-seriesx-1080p-walk*.csv`.
+
+**Series S with `VICTORY_TEXTURE_ROOM_PERCENT=60` - the best configuration found here.** Textures
+are allowed 60 % of the card budget instead of about 90, so fewer stay resident and fewer host
+copies are made:
+
+| moment | draws/frame | fps | private | free physical |
+|---|---|---|---|---|
+| entering the world | 3775 | 9 | 15.8 GB | 1.7 GB |
+| world | 4600 | 7 | 18.7 GB | 0.6 GB |
+| world, light view | 603 | **18** | 18.9 GB | 0.5 GB |
+| world, light view | 576 | **18** | 19.3 GB | 0.6 GB |
+| world | 1112 | 9 | 20.4 GB | 0.7 GB |
+| intro field | 3691 | **12.7** | - | - |
+| world | 1702 | 0 (7606 ms/frame) | 23.0 GB | 1.4 GB - paging |
+
+It survived **210 s at the world** against 40-60 s without the change, peaked at 18 fps in the
+lightest views and 12.7 fps in the intro field, and then the same wall: 23 GB of private bytes
+on a 16 GB machine, page file thrash, gone. The intro field renders with correct colour and
+light at that point (`evidence/2026-11-28-mesh-rest/world-intro-field-12fps-room60.png`) - the
+earlier all-white frames were the same scene before the driver was being kept out of the hanging
+state.
+
+So the recipe to use here is:
+
+```powershell
+.\launch-victory-play.ps1 -Extra 'VICTORY_MESH_REST=bind','VICTORY_TEXTURE_ROOM_PERCENT=60'
+```
+
+and the next real gain is memory, not a switch: 32 GB of RAM, or a smaller texture budget again
+(`40`, `30`) at some cost in visual detail.
+
 ## What ends it now
 
 Memory, not the driver. Private bytes reach 19.1-19.2 GB with 611 MB of physical memory left on

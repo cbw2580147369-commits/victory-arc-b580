@@ -1,0 +1,15 @@
+t,stage,draws,fps,privateGB,freeMB,brightness
+1,Americas | VIctory 30 fps 33.3 ms/frame 13 draws/frame,13,30,9.13,7214,44.9
+18,Americas | VIctory 30 fps 33.3 ms/frame 13 draws/frame,13,30,9.14,7190,44.9
+36,Americas | VIctory 30 fps 33.4 ms/frame 13 draws/frame,13,30,9.15,7159,44.9
+53,Americas | VIctory 30 fps 33.3 ms/frame 13 draws/frame,13,30,9.16,7154,44.9
+70,Americas | VIctory 30 fps 33.3 ms/frame 13 draws/frame,13,30,9.17,7268,44.9
+87,Americas | VIctory 30 fps 33.3 ms/frame 13 draws/frame,13,30,9.18,7137,44.9
+104,Americas | VIctory 30 fps 33.3 ms/frame 6 draws/frame,6,30,9.44,6341,135.1
+122,Americas | VIctory 30 fps 33.3 ms/frame 12 draws/frame,12,30,9.72,6042,155.6
+139,Americas | VIctory 30 fps 33.4 ms/frame 12 draws/frame,12,30,9.81,5937,155.6
+156,Americas | VIctory 30 fps 33.3 ms/frame 11 draws/frame,11,30,9.93,5653,155
+174,Americas | VIctory 30 fps 33.3 ms/frame 11 draws/frame,11,30,10.03,5083,154.9
+191,Americas | VIctory 30 fps 33.3 ms/frame 11 draws/frame,11,30,10.11,4724,139.9
+208,Americas | VIctory 30 fps 33.4 ms/frame 11 draws/frame,11,30,10.4,4317,44.9
+225,Americas | VIctory 30 fps 33.3 ms/frame 11 draws/frame,11,30,10.82,3909,98.9

@@ -18,6 +18,9 @@ param(
     [string]$Exe  = "E:\Apps\gtaiv\GTA6.Xbox.v1.0.2.1-CYBERLEEK\game_scarlett_master.exe",
     [string]$Cache = "victory-data-nv",
     [ValidateSet('series-s', 'series-x')][string]$Console = 'series-s',
+    # 1440: scene and output 2560x1440; 1080to1440: scene 1920x1080, upscaled by the title;
+    # 4k: the stock 3840x2160 output. Ignored for the Series S profile.
+    [ValidateSet('1440', '1080to1440', '4k')][string]$Res = '1440',
     [int]$Fps = 30,
     [string]$Ambient,          # e.g. 0.8 (author) or 0 (off)
     [string]$AmbientAir,       # e.g. 1.5 (author)
@@ -51,7 +54,7 @@ foreach ($e in $Extra) { $setArgs += @('--set', $e) }
 
 Write-Host "tree      : $treeDir"
 Write-Host "cache     : $Cache"
-Write-Host "console   : $Console   fps cap: $fpsArg"
+Write-Host "console   : $Console   res: $Res   fps cap: $fpsArg"
 if ($setArgs.Count) { Write-Host "overrides : $($setArgs -join ' ')" }
 Write-Host "RAM free  : $([math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1KB,0)) MB"
 Write-Host ''
@@ -62,5 +65,5 @@ Write-Host ''
 $ErrorActionPreference = 'Continue'
 Push-Location $treeDir
 try {
-    & $victory play $Exe $consoleArg --dlss off --fps $fpsArg @setArgs
+    & $victory play $Exe $consoleArg --res $Res --dlss off --fps $fpsArg @setArgs
 } finally { Pop-Location }
