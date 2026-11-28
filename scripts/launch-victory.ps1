@@ -1,3 +1,7 @@
+# VIctory launcher for the *old* tree (pre-27-November base, without PR #546).
+# Kept for reference only: on that tree each launch really was a lottery.
+# Use launch-victory-play.ps1 instead - the current base plus #546 does not lose the device.
+#
 # VIctory launcher for hosts where the driver may drop the device mid-load.
 #
 # Each launch is a lottery: the hang lands on a different submission list every time, so this

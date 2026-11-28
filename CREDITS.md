@@ -56,6 +56,14 @@ Specific pieces used here:
 
 ## Other people's work used for cross-checking
 
+**gilmarcs' Arc investigation and [PR #546](https://github.com/trustno1-coder/VIctory-NVIDIA/pull/546)**
+The cause of the Arc device hang - a mesh pipeline left bound on a command list - and the
+workaround that puts a plain pipeline back before anything else is recorded. Measured on an Arc
+B580 in [VIctory-NVIDIA#227](https://github.com/trustno1-coder/VIctory-NVIDIA/issues/227);
+`patches/pr546-mesh-rest/pr546.diff` is that pull request as it stood on 2026-11-28. On this
+machine it turned 3 fps plus a device hang into 12-18 fps with no hang, which is the
+configuration the README describes.
+
 **[avatarmanz/VIctory-7900XTX](https://github.com/avatarmanz/VIctory-7900XTX)**
 Its README is the source of the honest memory numbers (40-46 GB private, 64 GB RAM recommended)
 and its `scripts/play.ps1` is where the idea of a curated switch set per machine comes from.

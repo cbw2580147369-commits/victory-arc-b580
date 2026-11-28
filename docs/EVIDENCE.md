@@ -1,5 +1,12 @@
 # Evidence
 
+> **Read this as history.** Everything below was collected on a tree **before** PR #546
+> (`VICTORY_MESH_REST`) and before upstream moved to the VIctory-NVIDIA base. It documents what
+> the `0x887A0006` hang looked like from the inside, and it is why the mesh-pipeline bind is now
+> the accepted cause. For the state of things today see the README:
+> with #546 applied there is no device removal, the UI renders, and the world runs at 12-18 fps
+> until memory runs out. Logs kept as they were taken.
+
 Log excerpts behind every claim in the README, quoted verbatim. Line wrapping in the original
 files is reflowed here; nothing is edited beyond that.
 
