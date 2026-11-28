@@ -12,6 +12,14 @@ as a DLL in-process, rebinds HLE imports, translates console shaders to DXIL and
 onto the host GPU. Everything that renders here is their work. Licensed under the terms in
 that repository - see its `LICENSE`.
 
+**Since 2026-11-27 that repository is based on
+[VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA)** (tree `959dcaf`), the
+fork's own line having stopped; the build that renders the title's UI on this GPU in
+`docs/UPDATE-2026-11-28.md` is that line, not the fork's. It in turn builds on
+[VIctory](https://github.com/Marvisak/VIctory) by Marvisak and its contributors. The
+Windows 10 Agility patch in `patches/` is the old `fxceless/victory-fork` tree's own code,
+restored unchanged.
+
 Specific pieces used here:
 
 - `VICTORY_CACHE_DIR`, `VICTORY_DATA_DIR`, `VICTORY_NO_WATCHDOG`, `VICTORY_SKIP_PIPELINES`,
@@ -35,6 +43,14 @@ Specific pieces used here:
 - **[PR #854](https://github.com/fxceless/victory-fork/pull/854)** - PiloteCode's paired-form
   translation for wave64 compute on 32-lane hosts. Tried; the tree does not start on this
   machine (faults at `victory-image-*.dll+0xb5a5f8`). Noted in NOTES.md.
+- **[#1370](https://github.com/fxceless/victory-fork/issues/1370)** - emil-011's report of a
+  second Arc B580 (Windows 11) reaching menus and the opening cutscene before the title's own
+  fatal path. Our 2026-11-28 runs land in the same place on the new base; the comment posted
+  from here adds the Windows 10 / 16 GB numbers, the three title-written crash logs and the
+  first independent confirmation that the new base renders the UI on this GPU.
+- **[#402](https://github.com/fxceless/victory-fork/pull/402)** / **#69** / **#22** - the
+  Windows 10 Agility SDK question. The comment posted from here states that main no longer
+  carries the exports and gives the restored patch that makes 19045 work again.
 - **PR #454** - the watchdog disarm patch. The idea of running with the watchdog off comes from
   there; `VICTORY_NO_WATCHDOG=1` is what is actually used here.
 

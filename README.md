@@ -9,6 +9,16 @@ and the log evidence behind every claim.
 If you are on an NVIDIA or AMD card, this is probably not the guide you want - but the
 memory-commit and diagnostics sections apply to everyone.
 
+> **2026-11-28 update - read this first.** Upstream changed base on 27 November: the fork's
+> main branch is now the VIctory-NVIDIA tree, and its own line stopped. On that base an Arc
+> B580 **does render the title's menu UI** (account picker, first-run wizard, legal notices,
+> terms) at 30 fps, which the table below says it does not; the run then ends inside the
+> intro mission by the title's own fatal path, not by `0x887A0006`. Windows 10 needs the
+> Agility SDK exports restored, which upstream's new base no longer carries:
+> [`docs/UPDATE-2026-11-28.md`](docs/UPDATE-2026-11-28.md) and
+> [`patches/windows10-agility/`](patches/windows10-agility/) have the numbers, the
+> screenshots and the patch. Everything below describes the pre-switch tree.
+
 ---
 
 ## What actually works
