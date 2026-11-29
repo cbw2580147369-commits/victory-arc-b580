@@ -21,8 +21,8 @@ Ryzen 5 5600、16 GB 内存、Intel 驱动 32.0.101.9175，跑的是
 | 账号选择 / 首次运行向导 / 法律声明 / 服务条款 | ✅ **文字和按钮都正常渲染**，30 fps |
 | 启动美工图、Rockstar logo、双主角主视觉图 | ✅ 颜色正确 |
 | 游戏世界 | ✅ **intro 田野 12.7 fps / 3691 draws，夜景街道 12 fps / 1118 draws，轻视角最高 18 fps** |
-| 稳定运行 | ✅ **但受内存限制**：在世界里约 210 秒后，16 GB 机器上私有内存到 23 GB 被杀 |
-| `DXGI_ERROR_DEVICE_HUNG` | ❌ **打了 mesh-rest 补丁后不再出现** |
+| 稳定运行 | ✅ **但受内存限制**：`MESH_REST=draw` 下 **544 秒（9 分 4 秒）**，峰值 24.7 GB 私有内存 / 16 GB 物理内存；若整段时间停在过场与片尾里则 28 分 25 秒 |
+| `DXGI_ERROR_DEVICE_HUNG` | ❌ **打了 mesh-rest 补丁后不再出现**；此后唯一一次掉设备来自我压纹理预算，不是 mesh 这条路 |
 
 这和本文档第一版描述的是两台"不同"的机器：那一版里菜单 UI 从来没画出来过，驱动在几秒到两分钟内
 就丢设备。中间变过四件事：
@@ -237,6 +237,7 @@ NOTES.md                     试过哪些上游版本/二进制，怎么选
 docs/UPDATE-2026-11-28.md    换底座、UI、本版数字
 docs/INTEGRATION-2026-11-29.md 把公开项目全部试过一遍：为什么他们的补丁并不进来
 docs/INPUT-AND-MENUS.md      用键盘开标题的菜单：能到哪、到不了哪
+docs/STATUS-2026-11-29.md    今晚的状态、更正掉的错、以及哪些是别人的
 docs/EVIDENCE.md             早期那些结论的日志原文
 docs/DIAGNOSTICS.md          自己怎么抓 DRED 面包屑
 patches/windows10-agility/   Windows 10 需要的两个 Agility SDK 导出

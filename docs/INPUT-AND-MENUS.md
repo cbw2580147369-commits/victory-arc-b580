@@ -4,7 +4,17 @@ What this is: the title is an Xbox build, so the layer only sees XInput. Everyth
 was found by experiment on this machine, and it is what made it possible to reach the
 title's own screens at all without a gamepad.
 
-## The keyboard only works through raw key events
+## The title reads the keyboard; `SendKeys` does not
+
+Two separate facts, and an earlier revision of this page merged them wrongly:
+
+- The **title reads the keyboard itself**: WASD walks the character in the world (measured on
+  this machine, 2026-11-29; heavy interiors are 4.9 fps at 7205 draws/frame, so the walking
+  feels stuttery rather than broken).
+- What fails is the **synthetic** keystroke. `[System.Windows.Forms.SendKeys]::SendWait` never
+  reaches the game, which is why the menus below needed a different way in.
+
+## Menus need raw key events
 
 `[System.Windows.Forms.SendKeys]::SendWait('{ENTER}')` **does nothing** to the title: the
 keystroke is swallowed by the Windows IME (a Chinese candidate window pops up in the

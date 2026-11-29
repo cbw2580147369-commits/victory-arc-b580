@@ -22,8 +22,8 @@ If you are on NVIDIA, most of this does not apply - but the memory section and
 | Account picker / first-run wizard / legal notices / terms | **renders, with text and buttons**, 30 fps |
 | Boot artwork, Rockstar logo, splash artworks | yes, correct colours |
 | Game world | **yes: intro field at 12.7 fps / 3691 draws/frame, night street at 12 fps / 1118 draws, light views up to 18 fps** |
-| Stays up | **yes, until RAM runs out**: ~210 s at the world, then 23 GB private on a 16 GB machine |
-| `DXGI_ERROR_DEVICE_HUNG` | **no longer happens** once the mesh-rest patch is in |
+| Stays up | **yes, until RAM runs out**: **544 s (9 min 4 s)** at the world in `MESH_REST=draw`, 24.7 GB private peak on a 16 GB machine; 28 min 25 s when the session sits in cutscenes |
+| `DXGI_ERROR_DEVICE_HUNG` | **no longer happens** once the mesh-rest patch is in; the one removal since came from a texture-budget cap, not from the mesh path |
 
 That is a different machine than the one this document described in its first revision, where
 the UI never rendered and the driver dropped the device within seconds to two minutes. What
@@ -249,6 +249,7 @@ NOTES.md                     which upstream commits/binaries were tried, and how
 docs/UPDATE-2026-11-28.md    the base switch, the UI, the numbers of this revision
 docs/INTEGRATION-2026-11-29.md  every public effort tried against this machine, and why none of them
 docs/INPUT-AND-MENUS.md       driving the title's menus from the keyboard, and what it cannot reach
+docs/STATUS-2026-11-29.md     the state tonight, the mistakes corrected, and who found what
 docs/EVIDENCE.md             log excerpts behind the older claims
 docs/DIAGNOSTICS.md          how to get DRED breadcrumbs yourself
 patches/windows10-agility/   the two D3D12 Agility SDK exports Windows 10 needs
