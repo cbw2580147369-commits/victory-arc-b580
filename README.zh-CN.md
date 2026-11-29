@@ -235,6 +235,7 @@ README.zh-CN.md              本文件
 CREDITS.md                   引用了谁的工作
 NOTES.md                     试过哪些上游版本/二进制，怎么选
 docs/UPDATE-2026-11-28.md    换底座、UI、本版数字
+docs/INTEGRATION-2026-11-29.md 把公开项目全部试过一遍：为什么他们的补丁并不进来
 docs/EVIDENCE.md             早期那些结论的日志原文
 docs/DIAGNOSTICS.md          自己怎么抓 DRED 面包屑
 patches/windows10-agility/   Windows 10 需要的两个 Agility SDK 导出

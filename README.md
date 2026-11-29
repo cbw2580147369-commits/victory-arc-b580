@@ -247,6 +247,7 @@ README.zh-CN.md              中文版
 CREDITS.md                   whose work this builds on
 NOTES.md                     which upstream commits/binaries were tried, and how to pick one
 docs/UPDATE-2026-11-28.md    the base switch, the UI, the numbers of this revision
+docs/INTEGRATION-2026-11-29.md  every public effort tried against this machine, and why none of them
 docs/EVIDENCE.md             log excerpts behind the older claims
 docs/DIAGNOSTICS.md          how to get DRED breadcrumbs yourself
 patches/windows10-agility/   the two D3D12 Agility SDK exports Windows 10 needs
