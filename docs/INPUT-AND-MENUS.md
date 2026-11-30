@@ -41,6 +41,29 @@ the client area after the press so the result can be checked.
 | `ESC` | **opens Photo Mode**, not the pause menu |
 | `UP` / `DOWN` | moves the selection inside Photo Mode's panel |
 | `E` / `Q` | the panel's RB / LB: cycles the tabs (camera, filters, lights, subject) |
+| `W` / `A` / `S` / `D` | walks the character in the world - **and can kill the process, see below** |
+
+## The input method can end the session
+
+Measured 2026-11-30. With only `zh-Hans-CN` installed (no `en-US` layout), pressing `WASD`
+in the world put a **white fog over the whole picture**, and a few seconds and a few more
+presses later the process was gone. The WER dump says it was not the GPU:
+
+| | |
+|---|---|
+| dump | `victory.exe.9244.dmp`, written in the same minute the log stops |
+| exception | `0x00000675`, parameter 0 = `0x80004005` (`E_FAIL`) |
+| address | `textinputframework.dll +0x8354b` |
+| log | no `device removed`, no `0x887A`, no Breakpad |
+
+The fog is the input method's composition overlay over the game; the failure is `E_FAIL`
+raised inside the text services framework with no handler. So:
+
+- install an `en-US` keyboard layout and switch to it before starting (`Win+Space`), or
+- use a pad, which never touches the text path.
+
+Menus survive it because they are not text fields. The world is where the input method
+wakes up.
 
 ## The screens, in order
 
