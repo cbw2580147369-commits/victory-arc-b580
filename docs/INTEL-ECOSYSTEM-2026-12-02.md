@@ -188,3 +188,21 @@ approximate forms are not a defect to switch off: they are what produces any pic
 here. Any further work on the strip has to change *how the halves meet*, not refuse them -
 which is exactly what ArcLab's open note says about
 `alphaResolve:CS_AlphTransmissionPrefilterMip`.
+### The picture can be right
+
+`evidence/2026-12-02-intel/series-s-sunset-window.jpg` - Series S, `--res 1440`, ray tracing
+off, `WATER_LIGHT=1`, `AMBIENT=0.8`, `MESH_REST=draw`, `ROOM_PERCENT=60`, 4026 draws a frame
+at 11 fps: Lucia at a window at sunset, correctly exposed - **0.0 % clipped, 26.7 % crushed,
+0.26 % blocks, spread 225**. Nothing is blown out. The washout this page is about is not a
+property of the card or of the layer: it appears in the frames where the exposure fallback
+has replaced the title's own curve, and not in this one. Which also means the comparison can
+be made inside one session, sunlit against shadowed, instead of across runs.
+
+## What would settle it
+
+1. Give `DeserializeComputePipelineStateX` a real implementation, or make the fallback carry
+   the exposure curve the title expects. Everything about the washout points there.
+2. Port ArcLab's `DEPTH16_AS_32` and `ALIAS_FLOAT` to this base: those two page-fault classes
+   end runs here as well.
+3. Try `WATER LIGHT` off against on inside one session - it is one menu line, and it is named
+   after the artifact this project has been measuring since 2026-11-28.
