@@ -37,8 +37,22 @@ def stats(path: str) -> str:
     noisy = blocks(luma)
     patch = ((noisy.std(axis=1) > 22) & (noisy.mean(axis=1) > 14) & (noisy.mean(axis=1) < 90)).mean() * 100
 
+    # The left strip: InakiMB reports a vertical seam with the left quarter
+    # brighter and more detailed, and ArcLab's B580 notes put a quarter-wide
+    # strip of dark blocks on the left. One number either way: the mean of the
+    # left quarter against the mean of the rest, and the block share in each.
+    quarter = luma.shape[1] // 4
+    left, rest = luma[:, :quarter], luma[:, quarter:]
+    lb = blocks(left)
+    rb = blocks(rest)
+    lpatch = ((lb.std(axis=1) > 22) & (lb.mean(axis=1) > 14) & (lb.mean(axis=1) < 90)).mean() * 100
+    rpatch = ((rb.std(axis=1) > 22) & (rb.mean(axis=1) > 14) & (rb.mean(axis=1) < 90)).mean() * 100
+    seam = float(abs(float(left.mean()) - float(rest.mean())))
+
     return (f"{path}\n  mean {mean:.1f}  clipped {clipped:.1f}%  crushed {crushed:.1f}%"
-            f"  spread {float(p95 - p5):.1f}  dark-noisy blocks {patch:.2f}%")
+            f"  spread {float(p95 - p5):.1f}  dark-noisy blocks {patch:.2f}%"
+            f"\n  left quarter {float(left.mean()):.1f} vs rest {float(rest.mean()):.1f}"
+            f"  seam {seam:.1f}  blocks left {lpatch:.2f}% rest {rpatch:.2f}%")
 
 
 if __name__ == "__main__":
