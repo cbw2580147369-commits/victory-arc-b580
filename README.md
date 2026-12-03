@@ -22,7 +22,7 @@ If you are on NVIDIA, most of this does not apply - but the memory section and
 | Account picker / first-run wizard / legal notices / terms | **renders, with text and buttons**, 30 fps |
 | Boot artwork, Rockstar logo, splash artworks | yes, correct colours |
 | Game world | **yes: intro field at 12.7 fps / 3691 draws/frame, night street at 12 fps / 1118 draws, light views up to 18 fps** |
-| Stays up | **yes, until RAM runs out**: **544 s (9 min 4 s)** walking the night street in `MESH_REST=draw`; **21 min 37 s** standing in an interior at 23.2 GB; 28 min 25 s in cutscenes. Session length follows how much content keeps streaming, not free roam against cutscenes |
+| Stays up | **yes - 1 h 49 min 15 s with ray tracing off** (walking the prison, 2026-12-02); 544 s (9 min 4 s) walking the night street and 21 min 37 s standing in an interior with ray tracing on; 28 min 25 s in cutscenes. `VICTORY_BVH_BUILDER=0` is the single biggest lever: nothing passed 23 min with it on |
 | `DXGI_ERROR_DEVICE_HUNG` | **no longer happens** once the mesh-rest patch is in; the one removal since came from a texture-budget cap, not from the mesh path. The other deaths are the title's memory supervisor, and one crash inside the input method - see [`docs/STATUS-2026-11-29.md`](docs/STATUS-2026-11-29.md) |
 
 That is a different machine than the one this document described in its first revision, where
