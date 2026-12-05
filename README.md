@@ -72,11 +72,15 @@ winget install Rustlang.Rustup
 winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 rustup default stable-x86_64-pc-windows-msvc
 
-# 2. the tree (28 November main, the VIctory-NVIDIA base)
-git clone https://github.com/fxceless/victory-fork.git
-cd victory-fork
+# 2. the tree
+#    fxceless/victory-fork answers 451 since the 2026-12-01 notices, so take the snapshot
+#    this repository carries instead. It is the same 28 November main with the two patches
+#    in step 3 already applied.
+git clone -b tree-959dcaf https://github.com/cbw2580147369-commits/victory-arc-b580.git
+cd victory-arc-b580
 
-# 3. the two patches this machine needs
+# 3. the two patches this machine needs - SKIP THIS STEP with the snapshot above,
+#    which already has both. Do it only if you are on a tree of your own.
 #    a) Windows 10 Agility SDK exports (the new base dropped them)
 copy ..\patches\windows10-agility\agility.rs apps\victory\src\
 copy ..\patches\windows10-agility\build.rs   apps\victory\

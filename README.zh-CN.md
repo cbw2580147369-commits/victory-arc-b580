@@ -70,11 +70,14 @@ winget install Rustlang.Rustup
 winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 rustup default stable-x86_64-pc-windows-msvc
 
-# 2. 取树（11-28 的 main，也就是 VIctory-NVIDIA 底座）
-git clone https://github.com/fxceless/victory-fork.git
-cd victory-fork
+# 2. 取树
+#    fxceless/victory-fork 在 2026-12-01 那批通知之后变成 451，改取本仓库带的快照。
+#    它就是同一个 11-28 main，第 3 步的两个补丁已经打在里面了。
+git clone -b tree-959dcaf https://github.com/cbw2580147369-commits/victory-arc-b580.git
+cd victory-arc-b580
 
-# 3. 打这台机器需要的两个补丁
+# 3. 这台机器需要的两个补丁 —— 用上面的快照就跳过这一步，两个补丁都在里面了。
+#    只有你自己另取一棵树时才需要打。
 #    a) Windows 10 的 Agility SDK 导出（新底座删掉了）
 copy ..\patches\windows10-agility\agility.rs apps\victory\src\
 copy ..\patches\windows10-agility\build.rs   apps\victory\
