@@ -8,11 +8,11 @@ Intel driver installers, and the work has to come back from this repository alon
 | keep | why | size |
 |---|---|---|
 | `E:\apps\GTAIV\GTA6.Xbox.v1.0.2.1-CYBERLEEK` | the title itself. It cannot live in a repository. Check that `data\ttdb\graphics\ttdb_graphics.ttpf` is exactly **34,411,776** bytes — a short one crashes the title seconds after the title screen at `+0x3e42541` | ~120 GB |
-| `gfx_win_101.9175.exe` | the driver the 1 h 49 min run was made on. **This is the one that reaches the world** | 0.84 GB |
-| `gfx_win_101.8974.exe` | the driver that stops the device-removal at the world-pipeline batch. The larp path needs it | 0.85 GB |
+| `gfx_win_101.9175.exe` | the driver the 1 h 49 min run was made on, and **the one that reaches the world**. 862.6 MB, in `Downloads` | 0.86 GB |
 
-Both installers are Intel's and stay on Intel's download page; SHA256 of 8974 is
-`55F70B3BF4DF43B46F1C776903DED06E6F5ACDB73538D005F4443D3043BD6853`, of 9175 it is in
+That is the list. 8974 — the driver the machine runs today, and the one the larp branch needs — is not
+in `Downloads` any more, so a wipe costs you that download and nothing else. Its SHA256 is
+`55F70B3BF4DF43B46F1C776903DED06E6F5ACDB73538D005F4443D3043BD6853`; 9175's is in
 `docs/INTEL-ECOSYSTEM-2026-12-02.md`. Everything else — caches, logs, build trees, downloaded zips —
 is either in this repository or rebuilds itself.
 
