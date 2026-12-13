@@ -12,6 +12,12 @@ playable-ish frame rate, the diagnostics behind every claim, and the log and scr
 If you are on NVIDIA, most of this does not apply - but the memory section and
 [`patches/pr546-mesh-rest/`](patches/pr546-mesh-rest/) (the Arc driver hang) still do.
 
+**Starting from a wiped machine?** [`docs/RESTORE-FROM-SCRATCH.md`](docs/RESTORE-FROM-SCRATCH.md)
+lists the four branches of this repository, the driver each runtime branch needs, and the three
+things that have to survive the wipe. Two of the branches are the running installations themselves -
+`runtime-victory-v1` is the build that reached the point where the game asks you to shoot, and
+`runtime-larp-v1.2.3` is the one that draws the title correctly but stops before the world.
+
 ---
 
 ## Where this stands now
