@@ -1,0 +1,32 @@
+unix time 1796569514, process 13616
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 0 lists; no breadcrumbs: device-removed data is off (LARP_D3D12_DRED=1 records the command each list stopped at and the faulting address); device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796615436, process 21448
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 4 lists; no breadcrumbs: device-removed data is off (LARP_D3D12_DRED=1 records the command each list stopped at and the faulting address); device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796615541, process 13460
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 4 lists; breadcrumbs (done/count, list) []; no list was in flight and no page fault: the device was removed outside our command lists (on NVIDIA check the shader heap: larp.exe nv-profile); list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex 5b78f46254d0a0f7, pixel 013b71326830b11b]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796615675, process 24244
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 0 lists; breadcrumbs (done/count, list) []; no list was in flight and no page fault: the device was removed outside our command lists (on NVIDIA check the shader heap: larp.exe nv-profile); device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796615817, process 17756
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 0 lists; breadcrumbs (done/count, list) []; no list was in flight and no page fault: the device was removed outside our command lists (on NVIDIA check the shader heap: larp.exe nv-profile); device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796616047, process 1148
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 4 lists; breadcrumbs (done/count, list) []; no list was in flight and no page fault: the device was removed outside our command lists (on NVIDIA check the shader heap: larp.exe nv-profile); list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; list 2 of 4, of its 10: indexed [vertex 5b78f46254d0a0f7, pixel 013b71326830b11b]; list 2 of 4, of its 10: indexed [vertex bbc8a9d9207f6dcf, pixel 82ba5eae46a856a4]; device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796618205, process 15732
+larp: host GPU failure: host GPU device removed after 4 submissions sent ahead of 4 lists; breadcrumbs (done/count, list) []; no list was in flight and no page fault: the device was removed outside our command lists (on NVIDIA check the shader heap: larp.exe nv-profile); list 2 of 4, of its 1: draw [vertex 58d926085fca4999, pixel edc1cad8ffb79bc9]; device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
+unix time 1796619813, process 19964
+larp: host GPU failure: host GPU device removed after 1 submissions sent ahead of 0 lists; breadcrumbs (done/count, list) []; no list was in flight and no page fault: the device was removed outside our command lists (on NVIDIA check the shader heap: larp.exe nv-profile); device removed: 某个内部错误阻止驱动程序执行指定的操作。驱动程序的状态可疑，
+应用程序应该终止。 (0x887A0020); no debug layer messages (LARP_D3D12_DEBUG=1, where the D3D12 has the layer; vkd3d-proton has none, and reports a fault in its own log with VKD3D_CONFIG=fault and VKD3D_DEBUG=err)
+
