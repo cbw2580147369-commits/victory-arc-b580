@@ -1,0 +1,48 @@
+# Launch the victory tree the way the 1 h 49 min run did
+
+Same command line, same switches, same cache and profile directory shape as 2026-12-02, when this
+build stayed up for 1 h 49 min 15 s walking the prison with ray tracing off.
+
+```powershell
+.\Play-Victory.ps1                 # series-s, dlss off, 30 fps cap, the switches below
+.\Play-Victory.ps1 -Extra @('room','60')     # arguments after `victory play` go straight through
+```
+
+What the script does, and why each part is there:
+
+| piece | value | why |
+|---|---|---|
+| `victory play` | `--series-s --dlss off --fps 30` | upstream's own recipe for a 10 GB console profile; 30 fps cap is what the title expects |
+| `VICTORY_GAME_DIR` | your game folder | must contain `game_scarlett_master.exe` beside `appdata0.rpf` |
+| `VICTORY_CACHE_DIR` | `<this folder>\cache` | translated shaders and pipelines; a warm cache is the difference between a black screen and a picture |
+| `VICTORY_DATA_DIR` | `<this folder>\data` | the title's profile — `settings\settings.xml` from that run is in `settings\` and belongs in `data\7952987A\storage\settings\` |
+| `VICTORY_MESH_REST` | `bind` | **the fix for the Arc hang**; default on Intel cards, spelled out so the log line is explicit |
+| `VICTORY_TEXTURE_ROOM_PERCENT` | `60` | fewer textures resident; at 60 the run reached 210 s at the world where 100 died at 40–60 s |
+| `VICTORY_NO_WATCHDOG` | `1` | the watchdog aborts runs that look slow, and at 12 fps everything looks slow |
+| `VICTORY_D3D12_DRED` | `light` | breadcrumbs in the log if the device is lost again |
+
+## What this build is
+
+`target\diag\victory.exe`, 14,540,288 bytes, built from the fork snapshot on branch `tree-959dcaf`
+with `cargo build --profile diag -p victory`. `target\diag\D3D12\` holds Agility SDK 1.620.2
+(`D3D12Core.dll` 4,874,024 / `d3d12SDKLayers.dll` 5,832,504) — `strings victory.exe | findstr D3D12SDK`
+shows the build asks for `1.620.2`, and without those two files beside the exe it falls back to the
+Windows runtime and says so in the log.
+
+## Two warnings before you trust it
+
+1. **The 1 h 49 min run was on Intel driver 32.0.101.9175.** That same driver later removed the
+   device (`0x887A0020`) and is the reason the Arc work moved to larp. This build has not been run on
+   32.0.101.8974. If it crashes early on 8974, the driver is the first thing to change back.
+2. **The picture was wrong in that run.** White frames and a bright left quarter (mean luma 254,
+   99.9% clipped) — the title rendered, the tone mapping did not. larp on the same card draws the
+   same screens correctly (mean 73.1, 0.1% clipped). This branch restores the run that could be
+   played, not the one that looked right.
+
+## What is not here
+
+- the title: keep `<game_dir>` with `game_scarlett_master.exe`, `appdata0.rpf` and
+  `data\ttdb\graphics\ttdb_graphics.ttpf` (exactly 34,411,776 bytes)
+- the pipeline cache: `cache\` rebuilds on first start, and the first world entry is slow without it
+- `data\` beyond the one settings file: the title makes a fresh profile, which means the first-boot
+  flow again
