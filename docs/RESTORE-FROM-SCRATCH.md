@@ -21,7 +21,7 @@ is either in this repository or rebuilds itself.
 | branch | what it is | how far it gets |
 |---|---|---|
 | `main` (this one) | the field report, the diagnostics, the switches, the evidence | — |
-| `runtime-victory-v1` | **the build that reached the point where the game asks you to shoot**: `victory.exe` 14.54 MB, Agility 1.620.2, the launcher with every switch, the title settings from that session | **in the world, 1 h 49 min 15 s, walking the prison**, on driver **9175**. Picture is wrong (white, mean luma 254, 99.9% clipped) but it plays |
+| `runtime-victory-v1` | **the build that reached the point where the game asks you to shoot**: `victory.exe` 14.54 MB, Agility 1.620.2, the launcher with every switch, and `profile\7952987A\` — the save slot that run was played from (236.9 KB), the profile record, the display settings, the title's own crash log | **in the world, 1 h 49 min 15 s, walking the prison**, on driver **9175**. Picture is wrong (white, mean luma 254, 99.9% clipped) but it plays |
 | `runtime-larp-v1.2.3` | larp v1.2.3: `larp.exe` 16.63 MB, the 86 replacement programs, Agility 1.620.2, FSR, the tuned launcher | the setup flow **renders correctly** (mean 73.1, 0.1% clipped) and all 61,083 pipelines compile, but **the world is never reached** — the device is removed at a mesh pipeline. Needs driver **8974** to get that far |
 | `tree-959dcaf` | the source snapshot the victory build was made from, plus `VENDOR.md`, the build walkthrough | nothing runs until you build it: Rust toolchain, `cargo build --profile diag -p victory`, Agility 1.620.2 beside the exe |
 
