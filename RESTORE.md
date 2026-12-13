@@ -40,9 +40,11 @@ this card — the layer says so and falls back to FSR). `NOT-INCLUDED.md` record
 3. In `Larp\bin\fsr\`, run `REBUILD-UPSCALER.ps1` once. It writes the 54,990,032-byte
    `amd_fidelityfx_upscaler_dx12.dll` from the two parts, which only exist because GitHub's blob API
    refuses a single file that size. Only needed if you turn FSR on.
-4. Install **Intel graphics driver 32.0.101.8974** — not 9175. On 9175 this title removes the device
-   (`0x887A0020`) while creating its world pipelines; on 8974 it does not. `gfx_win_101.8974.exe`,
-   872.2 MB, SHA256 `55F70B3BF4DF43B46F1C776903DED06E6F5ACDB73538D005F4443D3043BD6853`.
+4. Install **Intel graphics driver 32.0.101.8974** — for *this* branch, not 9175. On 9175 this title
+   removes the device (`0x887A0020`) while creating its world pipelines; on 8974 it does not. (The
+   `runtime-victory-v1` branch is the other way round: that build plays the world on 9175. Different
+   layer, different answer.) `gfx_win_101.8974.exe`, 872.2 MB, SHA256
+   `55F70B3BF4DF43B46F1C776903DED06E6F5ACDB73538D005F4443D3043BD6853`.
 5. Check `<game_dir>\data\ttdb\graphics\ttdb_graphics.ttpf` is exactly **34,411,776** bytes. A short
    one crashes the title seconds after the title screen (`+0x3e42541`).
 6. Point `Larp\game-dir.txt` at the game folder, one line, no quotes.
