@@ -22,6 +22,14 @@ $env:VICTORY_D3D12_DRED           = 'light'     # breadcrumbs if the device is l
 
 New-Item -ItemType Directory -Force -Path $env:VICTORY_CACHE_DIR, $env:VICTORY_DATA_DIR | Out-Null
 
+# the profile from the 1 h 49 min session: settings, and the save at the shooting point
+$seedProfile = Join-Path $here 'profile\7952987A'
+$liveProfile = Join-Path $env:VICTORY_DATA_DIR '7952987A'
+if ((Test-Path $seedProfile) -and -not (Test-Path $liveProfile)) {
+    Copy-Item $seedProfile $liveProfile -Recurse -Force
+    Write-Host "seeded the profile from profile\7952987A (settings + the save at the shooting point)"
+}
+
 $profile = Join-Path $env:VICTORY_DATA_DIR '7952987A\storage\settings'
 New-Item -ItemType Directory -Force -Path $profile | Out-Null
 $seed = Join-Path $here 'settings\settings.xml'

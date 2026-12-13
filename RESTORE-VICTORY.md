@@ -29,6 +29,23 @@ with `cargo build --profile diag -p victory`. `target\diag\D3D12\` holds Agility
 shows the build asks for `1.620.2`, and without those two files beside the exe it falls back to the
 Windows runtime and says so in the log.
 
+## The save at the shooting point
+
+`Victory\profile\7952987A\` is the profile directory from that session, copied out of the machine
+before it was wiped:
+
+| file | what it is |
+|---|---|
+| `saves\0009000000000001\00000000-…-00007952987a\SARC0015~f3ad35e1a05a7da0\v1\0` — 236.9 KB, 2026-11-29 20:52 | the save slot the 1 h 49 min run was played from |
+| `…\Player~333dc56ddffd8ea0\v5\0` — 2 KB | the profile record |
+| `…\SettingsProfileSettings~0b4e25fca06268d0\v1\0` — 7.2 KB | the settings the title keeps in the profile |
+| `storage\settings\settings.xml` — 3.8 KB | resolution and the rest of the display settings |
+| `crashes.log` — 162 KB | the title's own crash log from those runs |
+
+`Play-Victory.ps1` copies `profile\7952987A` into `VICTORY_DATA_DIR` on first launch if it is not
+there yet, so the game starts on that save rather than at the first-boot flow. To do it by hand:
+copy `Victory\profile\7952987A` so that you end up with `<VICTORY_DATA_DIR>\7952987A\saves\…`.
+
 ## Two warnings before you trust it
 
 1. **Run it on Intel driver 32.0.101.9175.** That is the driver the 1 h 49 min 15 s run was made
