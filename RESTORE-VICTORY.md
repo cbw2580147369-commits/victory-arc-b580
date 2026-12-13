@@ -31,13 +31,14 @@ Windows runtime and says so in the log.
 
 ## Two warnings before you trust it
 
-1. **The 1 h 49 min run was on Intel driver 32.0.101.9175.** That same driver later removed the
-   device (`0x887A0020`) and is the reason the Arc work moved to larp. This build has not been run on
-   32.0.101.8974. If it crashes early on 8974, the driver is the first thing to change back.
+1. **Run it on Intel driver 32.0.101.9175.** That is the driver the 1 h 49 min 15 s run was made
+   on, and the one this build is known to reach the world on. On 32.0.101.8974 this exact build has
+   not been tried — 8974 is the driver the *larp* branch needs, because there 9175 removes the
+   device while the world pipelines are created. Different layer, different answer; do not mix them.
 2. **The picture was wrong in that run.** White frames and a bright left quarter (mean luma 254,
-   99.9% clipped) — the title rendered, the tone mapping did not. larp on the same card draws the
-   same screens correctly (mean 73.1, 0.1% clipped). This branch restores the run that could be
-   played, not the one that looked right.
+   99.9% clipped) — the title rendered and played, the tone mapping did not. larp on the same card
+   and 8974 draws the same screens correctly (mean 73.1, 0.1% clipped) but never reaches the world.
+   This branch restores the run that could be played, not the one that looked right.
 
 ## What is not here
 
